@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Sala do Futuro API Inspector (dev)",
+  "version": "0.1.0",
+  "description": "Intercepta fetch/XHR da página e envia para a extensão para análise (dev tool)",
+  "permissions": ["scripting", "storage", "activeTab", "downloads"],
+  "host_permissions": ["https://saladofuturo.educacao.sp.gov.br/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Export intercepted requests"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://saladofuturo.educacao.sp.gov.br/*"],
+      "js": ["content_script.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["https://saladofuturo.educacao.sp.gov.br/*"]
+    }
+  ]
+}
